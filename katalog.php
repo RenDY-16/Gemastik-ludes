@@ -119,7 +119,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="position-relative">
             <img src="<?= get_foto_produk($p['foto']) ?>" class="card-img-top" style="height: 190px; object-fit: cover;" alt="<?= e($p['nama_produk']) ?>">
             <div class="position-absolute top-0 end-0 m-2">
-              <?= badge_stok($p['stok_status'], $p['stok_jumlah']) ?>
+              <?= badge_stok($p['stok_status'], $p['stok_jumlah'] ?? 10) ?>
             </div>
           </div>
           <div class="card-body d-flex flex-column p-3">
@@ -136,7 +136,7 @@ require_once __DIR__ . '/includes/header.php';
               <p class="harga text-success fw-bold fs-6 mb-2"><?= format_rupiah($p['harga']) ?></p>
 
               <!-- Button Tambah ke Keranjang -->
-              <?php if ($p['stok_status'] === 'Habis' || $p['stok_jumlah'] <= 0): ?>
+              <?php if ($p['stok_status'] === 'Habis' || ($p['stok_jumlah'] ?? 10) <= 0): ?>
                 <button type="button" class="btn btn-secondary btn-sm w-100 fw-semibold rounded-3 py-2 mb-2" disabled>
                   <i class="fa-solid fa-ban me-1"></i> Stok Habis
                 </button>
@@ -147,7 +147,7 @@ require_once __DIR__ . '/includes/header.php';
                     nama: '<?= addslashes(e($p['nama_produk'])) ?>',
                     harga: <?= (int)$p['harga'] ?>,
                     hargaFormatted: '<?= format_rupiah($p['harga']) ?>',
-                    stok: <?= (int)$p['stok_jumlah'] ?>,
+                    stok: <?= (int)($p['stok_jumlah'] ?? 10) ?>,
                     foto: '<?= get_foto_produk($p['foto']) ?>'
                   })">
                   <i class="fa-solid fa-cart-plus me-1"></i> + Tambah
