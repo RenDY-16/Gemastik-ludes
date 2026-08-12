@@ -1,0 +1,414 @@
+:root {
+  --hijau-tua: #1f4d36;
+  --hijau: #2d6a4f;
+  --hijau-muda: #40916c;
+  --emas: #d4a017;
+  --emas-muda: #f0c75e;
+  --krem: #faf6ee;
+  --navbar-height: 75px;
+  --sidebar-width: 240px;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--krem);
+  color: #2b2b2b;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: var(--navbar-height) !important;
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content-panel {
+  flex: 1 0 auto;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(135deg, var(--hijau-tua), var(--hijau));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+  min-height: var(--navbar-height);
+  z-index: 1040;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, .9) !important;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover, .navbar .nav-link.active {
+  color: var(--emas-muda) !important;
+}
+
+.navbar-brand {
+  color: #fff !important;
+  font-size: 1.3rem;
+}
+
+.navbar .btn-light {
+  color: var(--hijau-tua);
+  font-weight: 600;
+}
+
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .12);
+}
+
+/* Hero */
+.hero-bumdes {
+  background: linear-gradient(135deg, var(--hijau-tua) 0%, var(--hijau) 60%, var(--hijau-muda) 100%);
+  color: #fff;
+  padding: 60px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bumdes h1 {
+  font-weight: 800;
+}
+
+.hero-bumdes .badge-emas {
+  background: var(--emas);
+  color: #2b2b2b;
+  font-weight: 600;
+  padding: .5em 1em;
+  border-radius: 30px;
+}
+
+/* Cards */
+.card-produk {
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+  background: #fff;
+  height: 100%;
+}
+
+.card-produk:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .14);
+}
+
+.card-produk .produk-thumb {
+  height: 170px;
+  background: linear-gradient(135deg, var(--hijau-muda), var(--emas-muda));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 2.5rem;
+}
+
+.card-produk .harga {
+  color: var(--hijau-tua);
+  font-weight: 700;
+}
+
+.badge-stok-ready {
+  background: var(--hijau-muda);
+  color: #fff;
+}
+
+.badge-stok-preorder {
+  background: var(--emas);
+  color: #2b2b2b;
+}
+
+.badge-stok-habis {
+  background: #adb5bd;
+  color: #fff;
+}
+
+.section-title {
+  font-weight: 800;
+  color: var(--hijau-tua);
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--emas);
+  border-radius: 3px;
+}
+
+/* Theme Buttons */
+.btn-bumdes {
+  background: var(--hijau);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-bumdes:hover, .btn-bumdes:focus {
+  background: var(--hijau-tua);
+  color: #fff;
+}
+
+.btn-emas {
+  background: var(--emas);
+  border: none;
+  color: #2b2b2b;
+  font-weight: 600;
+}
+
+.btn-emas:hover, .btn-emas:focus {
+  background: var(--emas-muda);
+  color: #2b2b2b;
+}
+
+/* Stat Cards */
+.stat-card {
+  border-radius: 16px;
+  border: none;
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
+  height: 100%;
+}
+
+.stat-card.hijau {
+  background: linear-gradient(135deg, var(--hijau-tua), var(--hijau-muda));
+}
+
+.stat-card.emas {
+  background: linear-gradient(135deg, #b9860a, var(--emas-muda));
+}
+
+.stat-card h3 {
+  font-weight: 800;
+  margin-bottom: 0;
+  word-break: break-word;
+}
+
+/* Sidebar & Panel Layout */
+@media (min-width: 992px) {
+  .sidebar-bumdes {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    background: var(--hijau-tua);
+    color: #fff;
+    overflow-y: auto;
+    z-index: 1020;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+  }
+
+  .main-content-panel {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+  }
+
+  .has-sidebar .footer-bumdes {
+    margin-left: var(--sidebar-width);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sidebar-bumdes {
+    display: none !important;
+  }
+
+  .main-content-panel {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .has-sidebar .footer-bumdes {
+    margin-left: 0 !important;
+  }
+}
+
+.sidebar-bumdes a {
+  color: rgba(255, 255, 255, .85);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 4px 12px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.sidebar-bumdes a:hover,
+.sidebar-bumdes a.active {
+  background: rgba(255, 255, 255, .15);
+  color: var(--emas-muda);
+}
+
+/* Footer */
+.footer-bumdes {
+  background: var(--hijau-tua);
+  color: rgba(255, 255, 255, .85);
+  flex-shrink: 0;
+  margin-top: auto !important;
+}
+
+.footer-bumdes h6 {
+  color: #fff;
+}
+
+/* Auth Cards & Forms */
+.auth-card {
+  max-width: 460px;
+  margin: 40px auto;
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+  overflow: hidden;
+}
+
+.auth-card .auth-head {
+  background: linear-gradient(135deg, var(--hijau-tua), var(--hijau));
+  color: #fff;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Modern BUMDes Table System */
+.table-responsive {
+  border-radius: 14px !important;
+}
+
+.table {
+  color: #2b2b2b;
+  font-size: 0.915rem;
+  vertical-align: middle;
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+.table thead,
+.table thead.table-light,
+.table-bumdes thead {
+  background: linear-gradient(135deg, var(--hijau-tua), var(--hijau)) !important;
+  color: #ffffff !important;
+}
+
+.table thead th,
+.table thead.table-light th,
+.table-bumdes thead th {
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+  padding: 14px 18px;
+  border-bottom: none !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-hover tbody tr:hover td {
+  background-color: rgba(64, 145, 108, 0.06) !important;
+}
+
+/* Form Controls & Inputs - Theme Harmonization with Border Radius 10px */
+.form-control,
+.form-select,
+.input-group-text,
+.btn {
+  border-radius: 10px !important;
+}
+
+.input-group > .form-control:not(:first-child),
+.input-group > .input-group-text:not(:first-child),
+.input-group > .form-select:not(:first-child) {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-top-right-radius: 10px !important;
+  border-bottom-right-radius: 10px !important;
+}
+
+.input-group > .form-control:not(:last-child),
+.input-group > .input-group-text:not(:last-child),
+.input-group > .form-select:not(:last-child) {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-top-left-radius: 10px !important;
+  border-bottom-left-radius: 10px !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--hijau-muda) !important;
+  box-shadow: 0 0 0 .2rem rgba(64, 145, 108, .25) !important;
+}
+
+/* Option Dropdown & Custom Select Items Styling */
+.dropdown-menu {
+  border-radius: 10px !important;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  padding: 6px;
+}
+
+.dropdown-item {
+  border-radius: 8px !important;
+  padding: 8px 14px;
+  font-weight: 500;
+  color: #2b2b2b;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: var(--hijau-tua) !important;
+  color: #ffffff !important;
+}
+
+.form-select option {
+  background-color: #ffffff;
+  color: #2b2b2b;
+  padding: 10px 14px;
+  font-size: 0.925rem;
+}
+
+.form-select option:hover,
+.form-select option:focus,
+.form-select option:active,
+.form-select option:checked {
+  background-color: var(--hijau-tua) !important;
+  color: #ffffff !important;
+}
+
+/* Horizontal Sub-nav for Mobile Panels */
+.mobile-panel-nav {
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-panel-nav::-webkit-scrollbar {
+  display: none;
+}
