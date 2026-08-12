@@ -33,7 +33,11 @@ if ($action === 'add' && $product_id > 0) {
             ];
         }
     }
-    header('Location: ' . base_url('keranjang.php?status=added'));
+    if (isset($_GET['redirect']) && $_GET['redirect'] === 'katalog') {
+        header('Location: ' . base_url('katalog.php?status=added'));
+    } else {
+        header('Location: ' . base_url('keranjang.php?status=added'));
+    }
     exit;
 } elseif ($action === 'remove' && $product_id > 0) {
     unset($_SESSION['cart'][$product_id]);

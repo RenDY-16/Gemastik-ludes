@@ -105,9 +105,33 @@ require_once __DIR__ . '/includes/header.php';
             <span class="badge bg-secondary-subtle text-dark small mb-1"><?= e($p['nama_kategori']) ?></span>
             <h6 class="mb-1 fw-bold text-dark text-truncate"><?= e($p['nama_produk']) ?></h6>
             <p class="small text-muted mb-2 text-truncate"><?= e($p['nama_umkm']) ?></p>
-            <p class="harga text-success fw-bold mb-2 mt-auto"><?= format_rupiah($p['harga']) ?></p>
-            <a href="<?= base_url('produk_detail.php?id=' . $p['id']) ?>"
-              class="btn btn-outline-success btn-sm w-100">Detail</a>
+            <div class="mt-auto">
+              <p class="harga text-success fw-bold fs-6 mb-2"><?= format_rupiah($p['harga']) ?></p>
+
+              <!-- Button Tambah ke Keranjang -->
+              <?php if (($p['stok_status'] ?? '') === 'Habis' || ($p['stok_jumlah'] ?? 1) <= 0): ?>
+                <button type="button" class="btn btn-secondary btn-sm w-100 fw-semibold rounded-3 py-2 mb-2" disabled>
+                  <i class="fa-solid fa-ban me-1"></i> Stok Habis
+                </button>
+              <?php else: ?>
+                <button type="button" class="btn btn-bumdes btn-sm w-100 fw-semibold rounded-3 py-2 mb-2 shadow-sm"
+                  onclick="openModalStok({
+                    id: <?= (int)$p['id'] ?>,
+                    nama: '<?= addslashes(e($p['nama_produk'])) ?>',
+                    harga: <?= (int)$p['harga'] ?>,
+                    hargaFormatted: '<?= format_rupiah($p['harga']) ?>',
+                    stok: <?= (int)($p['stok_jumlah'] ?? 10) ?>,
+                    foto: '<?= get_foto_produk($p['foto']) ?>'
+                  })">
+                  <i class="fa-solid fa-cart-plus me-1"></i> + Tambah
+                </button>
+              <?php endif; ?>
+
+              <!-- Button Lihat Detail -->
+              <a href="<?= base_url('produk_detail.php?id=' . $p['id']) ?>" class="btn btn-outline-success btn-sm w-100 fw-semibold rounded-3 py-2">
+                Lihat Detail
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -141,5 +165,100 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </div>
 </section>
+
+<!-- Modal Pilih Jumlah Stok (Pilih Stok) -->
+<div class="modal fade" id="modalPilihStok" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <form id="modalProdForm" method="POST" action="">
+        <?= csrf_field() ?>
+        <input type="hidden" id="modalProdId" name="product_id" value="">
+        
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-cart-plus text-success me-2"></i> Pilih Jumlah Stok</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <!-- Product Summary Header -->
+          <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 mb-4">
+            <img id="modalProdImg" src="" class="rounded-3 shadow-sm" style="width: 70px; height: 70px; object-fit: cover;">
+            <div class="overflow-hidden">
+              <h6 id="modalProdTitle" class="fw-bold text-dark mb-1 text-truncate"></h6>
+              <div id="modalProdPriceText" class="fw-bold text-success fs-6 mb-1"></div>
+              <small id="modalProdStockText" class="text-muted d-block small"></small>
+            </div>
+          </div>
+
+          <!-- Quantity Stepper -->
+          <div class="mb-4 text-center">
+            <label class="form-label fw-semibold small text-secondary d-block mb-2">Tentukan Jumlah Pesanan:</label>
+            <div class="input-group input-group-lg" style="max-width: 200px; margin: 0 auto;">
+              <button class="btn btn-outline-secondary px-3" type="button" id="btnQtyMinus"><i class="fa-solid fa-minus"></i></button>
+              <input type="number" id="modalProdQty" name="jumlah" class="form-control text-center fw-bold fs-5 bg-white" value="1" min="1" readonly>
+              <button class="btn btn-outline-secondary px-3" type="button" id="btnQtyPlus"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+
+          <!-- Total Calculation Card -->
+          <div class="d-flex justify-content-between align-items-center p-3 rounded-3 border bg-white mb-2">
+            <span class="text-secondary small fw-semibold">Total Pesanan:</span>
+            <span id="modalProdSubtotalText" class="fw-bold text-success fs-5"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer border-0 pt-0 p-4">
+          <button type="submit" class="btn btn-bumdes btn-lg w-100 fw-bold rounded-3 shadow-sm py-2">
+            <i class="fa-solid fa-cart-shopping me-2"></i> Masukkan ke Keranjang
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentProd = null;
+
+function openModalStok(prod) {
+  currentProd = prod;
+  document.getElementById('modalProdId').value = prod.id;
+  document.getElementById('modalProdForm').action = '<?= base_url("keranjang.php?action=add&redirect=katalog&id=") ?>' + prod.id;
+  document.getElementById('modalProdImg').src = prod.foto;
+  document.getElementById('modalProdTitle').textContent = prod.nama;
+  document.getElementById('modalProdPriceText').textContent = prod.hargaFormatted;
+  document.getElementById('modalProdStockText').textContent = 'Stok tersedia: ' + prod.stok + ' pcs';
+  
+  const qtyInput = document.getElementById('modalProdQty');
+  qtyInput.value = 1;
+
+  const updateSubtotal = function() {
+    const qty = parseInt(qtyInput.value) || 1;
+    const subtotal = qty * prod.harga;
+    document.getElementById('modalProdSubtotalText').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+  };
+
+  document.getElementById('btnQtyMinus').onclick = function() {
+    let val = parseInt(qtyInput.value) || 1;
+    if (val > 1) {
+      qtyInput.value = val - 1;
+      updateSubtotal();
+    }
+  };
+
+  document.getElementById('btnQtyPlus').onclick = function() {
+    let val = parseInt(qtyInput.value) || 1;
+    if (val < prod.stok) {
+      qtyInput.value = val + 1;
+      updateSubtotal();
+    }
+  };
+
+  updateSubtotal();
+
+  const modal = new bootstrap.Modal(document.getElementById('modalPilihStok'));
+  modal.show();
+}
+</script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
